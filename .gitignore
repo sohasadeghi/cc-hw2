@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tar
+leaky-layers/
+safe-layers/
+.DS_Store
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+screenshots/
+report.pdf

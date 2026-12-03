@@ -1,0 +1,7 @@
+# Original (incorrect cache) order from the assignment handout.
+# Keep this file for the report; the checked-in Dockerfile is the corrected order.
+FROM python:3.12
+COPY . /app
+WORKDIR /app
+RUN pip install -r requirements.txt
+CMD ["python", "app.py"]

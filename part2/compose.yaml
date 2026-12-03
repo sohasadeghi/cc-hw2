@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: "8000"
+      DATA_DIR: /data
+    volumes:
+      - queue-data:/data
+    # No host ports here: the proxy publishes APP_PORT so replicas can scale.
+    expose:
+      - "8000"
+    networks:
+      - queue-net
+
+  proxy:
+    image: nginx:1.27-alpine
+    depends_on:
+      - app
+    ports:
+      - "${APP_PORT}:80"
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - queue-net
+
+volumes:
+  queue-data:
+
+networks:
+  queue-net:
